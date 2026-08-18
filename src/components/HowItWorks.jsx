@@ -1,91 +1,117 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { UserPlus, UserCheck, PackageCheck, Train, Bus, Bike, Plane, Car } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { UserCheck, PackagePlus, PackageCheck, Plane, Wallet } from 'lucide-react';
 
-const steps = [
-    {
-        title: "Sign Up",
-        description: "Create your account with just your mobile number. Quick, secure, and ready to go in seconds.",
-        icon: <UserPlus className="text-primary" size={32} />
+const flows = {
+    sender: {
+        label: 'For Senders',
+        accent: 'primary',
+        steps: [
+            {
+                title: 'Sign up & verify',
+                description: 'Create your account and complete a quick identity check — takes under two minutes.',
+                icon: <UserCheck size={26} />,
+            },
+            {
+                title: 'Post your parcel',
+                description: 'Share pickup, destination, and parcel details, then choose a verified traveler on your route.',
+                icon: <PackagePlus size={26} />,
+            },
+            {
+                title: 'Track until delivered',
+                description: 'Follow the journey live and get confirmation the moment it reaches your receiver.',
+                icon: <PackageCheck size={26} />,
+            },
+        ],
+        cta: { label: 'Send a Parcel', href: '#for-you' },
     },
-    {
-        title: "Choose a Traveler",
-        description: "Browse verified travelers heading to your destination and select the perfect match for your parcel.",
-        icon: <UserCheck className="text-pink-500" size={32} />
+    traveler: {
+        label: 'For Travelers',
+        accent: 'secondary',
+        steps: [
+            {
+                title: 'Sign up & verify',
+                description: 'Create your account and complete a quick identity check — takes under two minutes.',
+                icon: <UserCheck size={26} />,
+            },
+            {
+                title: 'Add your trip',
+                description: 'Tell us your route, travel date, and how much spare space you have.',
+                icon: <Plane size={26} />,
+            },
+            {
+                title: 'Carry & earn',
+                description: 'Pick up the matched parcel, deliver it on your way, and get paid securely.',
+                icon: <Wallet size={26} />,
+            },
+        ],
+        cta: { label: 'Become a Traveler', href: '#for-you' },
     },
-    {
-        title: "Send Your Parcel",
-        description: "Hand over your package and track its journey in real-time until it safely reaches its destination.",
-        icon: <PackageCheck className="text-amber-500" size={32} />
-    }
-];
-
-const transports = [
-    { icon: <Train size={40} />, label: "Train" },
-    { icon: <Bus size={40} />, label: "Bus" },
-    { icon: <Bike size={40} />, label: "Bike" },
-    { icon: <Plane size={40} />, label: "Plane" },
-    { icon: <Car size={40} />, label: "Car" }
-];
+};
 
 const HowItWorks = () => {
+    const [active, setActive] = useState('sender');
+    const flow = flows[active];
+    const isSender = active === 'sender';
+
     return (
-        <section className="py-24 bg-white/50">
-            <div className="max-w-7xl mx-auto px-6 sm:px-10">
-                <div className="text-center mb-16">
-                    <h2 className="text-4xl md:text-5xl font-lexend font-bold text-text-main mb-4 tracking-tight">How DOSTXPRESS Works</h2>
-                    <p className="text-text-muted text-lg max-w-2xl mx-auto">Seamless flow from sending to delivering.</p>
+        <section id="how-it-works" className="bg-atmosphere-soft py-20 sm:py-24 bg-white/60">
+            <div className="max-w-5xl mx-auto px-6 sm:px-10">
+                <div className="text-center mb-10">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-lexend font-bold text-text-main mb-4 tracking-tight">How DostXpress Works</h2>
+                    <p className="text-text-muted text-lg max-w-2xl mx-auto">One platform, two journeys. Pick the one that's yours.</p>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
-                    {/* Steps */}
-                    <div className="space-y-10">
-                        {steps.map((step, idx) => (
-                            <motion.div
-                                key={idx}
-                                initial={{ opacity: 0, x: -30 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: idx * 0.15 }}
-                                className="flex gap-6"
+                {/* Tab switcher */}
+                <div className="flex justify-center mb-14">
+                    <div className="inline-flex bg-gray-100 rounded-full p-1.5">
+                        {Object.entries(flows).map(([key, f]) => (
+                            <button
+                                key={key}
+                                onClick={() => setActive(key)}
+                                className={`px-6 py-2.5 rounded-full font-semibold text-sm sm:text-base transition-colors ${active === key
+                                        ? (key === 'sender' ? 'bg-primary text-white shadow' : 'bg-secondary text-text-main shadow')
+                                        : 'text-text-muted hover:text-text-main'
+                                    }`}
                             >
-                                <div className="flex-shrink-0 w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center border border-gray-100">
-                                    {step.icon}
-                                </div>
-                                <div>
-                                    <h3 className="text-2xl font-lexend font-bold mb-2 text-text-main">{step.title}</h3>
-                                    <p className="text-text-muted leading-relaxed">{step.description}</p>
-                                </div>
-                            </motion.div>
+                                {f.label}
+                            </button>
                         ))}
                     </div>
+                </div>
 
-                    {/* Transportation Network */}
+                <AnimatePresence mode="wait">
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        className="bg-primary rounded-[3rem] p-10 text-white shadow-2xl relative overflow-hidden"
+                        key={active}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -12 }}
+                        transition={{ duration: 0.3 }}
+                        className="grid grid-cols-1 sm:grid-cols-3 gap-6"
                     >
-                        {/* Background design */}
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
-
-                        <h3 className="text-3xl font-lexend font-bold mb-8 relative z-10">Our Transportation Network</h3>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 relative z-10">
-                            {transports.map((t, idx) => (
-                                <div key={idx} className="flex flex-col items-center justify-center bg-black/10 rounded-2xl p-6 hover:bg-black/20 transition-colors backdrop-blur-sm">
-                                    {t.icon}
-                                    <span className="mt-4 font-bold tracking-wide">{t.label}</span>
+                        {flow.steps.map((step, idx) => (
+                            <div
+                                key={step.title}
+                                className="bg-white rounded-3xl border border-gray-200/70 shadow-sm p-7 flex flex-col"
+                            >
+                                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-5 ${isSender ? 'bg-primary-light text-primary' : 'bg-secondary-light text-secondary-dark'}`}>
+                                    {step.icon}
                                 </div>
-                            ))}
-                        </div>
-
-                        <button className="mt-10 w-full bg-white text-primary rounded-full py-4 font-bold hover:shadow-lg hover:scale-[1.02] transition-transform text-lg">
-                            Start Earning Today
-                        </button>
+                                <div className="text-xs font-bold tracking-wide mb-2 text-text-muted">STEP {idx + 1}</div>
+                                <h3 className="text-xl font-lexend font-bold mb-2 text-text-main">{step.title}</h3>
+                                <p className="text-text-muted leading-relaxed text-sm">{step.description}</p>
+                            </div>
+                        ))}
                     </motion.div>
+                </AnimatePresence>
+
+                <div className="flex justify-center mt-12">
+                    <a
+                        href={flow.cta.href}
+                        className={`px-8 py-3.5 rounded-full font-bold text-lg transition-transform hover:scale-[1.02] ${isSender ? 'bg-primary text-white hover:bg-primary-dark' : 'bg-secondary text-text-main hover:brightness-95'}`}
+                    >
+                        {flow.cta.label}
+                    </a>
                 </div>
             </div>
         </section>

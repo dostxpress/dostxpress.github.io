@@ -1,119 +1,186 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ShieldCheck, MapPin, Lock } from 'lucide-react';
+import heroMapImage from '../assets/dostxpress-hero-map.jpeg';
+import appStoreBadge from '../assets/Appstore.png';
+import playStoreBadge from '../assets/Playstore.png';
+import StoreBadge from './StoreBadge';
 
-const words = ["Fast Deliveries", "Secure Parcels", "Reliable Partners"];
+// Single reference for the Hero visual — replace the file at this path (keeping
+// the same filename) to swap the image without touching the layout below.
+const HERO_IMAGE = heroMapImage;
+
+const trustPoints = [
+    { icon: <ShieldCheck size={16} />, label: 'ID-verified travelers' },
+    { icon: <MapPin size={16} />, label: 'Live parcel tracking' },
+    { icon: <Lock size={16} />, label: 'Secure in-app payments' },
+];
+
+// Placeholder destinations — swap for the real store listing URLs once the app is published.
+const APP_STORE_URL = '#';
+const GOOGLE_PLAY_URL = '#';
+
+// Hero background atmosphere — the handful of values that control how
+// strong the blue/lavender glow reads against the light base. Raise the
+// core/mid/soft opacities to intensify the whole atmosphere at once, or
+// swap individual hex-as-rgb triples to shift the palette.
+const ATMOSPHERE = {
+    blue: '201, 222, 255', // #C9DEFF
+    blueSoft: '220, 235, 255', // #DCEBFF
+    lavender: '221, 208, 255', // #DDD0FF
+    lavenderSoft: '233, 221, 255', // #E9DDFF
+    lavenderPale: '240, 232, 255', // #F0E8FF
+    core: 0.85,
+    mid: 0.55,
+    soft: 0.28,
+};
 
 const Hero = () => {
-    const [index, setIndex] = useState(0);
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setIndex((prev) => (prev + 1) % words.length);
-        }, 2500);
-        return () => clearInterval(interval);
-    }, []);
-
     return (
-        <div className="relative pt-40 pb-20 px-6 sm:px-10 max-w-7xl mx-auto flex flex-col items-center justify-center text-center z-10 min-h-[90vh] overflow-hidden">
+        <section id="top" className="relative overflow-hidden bg-gradient-to-b from-primary-light/35 via-primary-light/10 to-offwhite">
+        {/* Decorative background atmosphere — purely visual, sits behind all Hero content */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+            {/* Subtle dot pattern, upper-left */}
+            <div
+                className="absolute top-2 left-2 sm:top-6 sm:left-8 w-40 h-40 sm:w-56 sm:h-56 opacity-[0.12]"
+                style={{
+                    backgroundImage: 'radial-gradient(circle, #7DA6E8 1px, transparent 1px)',
+                    backgroundSize: '16px 16px',
+                }}
+            />
 
-            {/* Live Badge */}
-            <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="bg-[#e4ebff] border border-[#cbd5e1] text-[#133bb7] px-4 py-1.5 rounded-full font-medium text-sm flex items-center gap-2 mb-8 shadow-sm"
+            {/* Blue atmosphere — left, reaching toward the lower-center */}
+            <div
+                className="absolute -top-[8%] -left-[18%] w-[420px] h-[520px] sm:w-[680px] sm:h-[760px] lg:w-[820px] lg:h-[880px] opacity-70 sm:opacity-100 blur-2xl"
+                style={{
+                    backgroundImage: `radial-gradient(ellipse 60% 55% at 40% 40%, rgba(${ATMOSPHERE.blue}, ${ATMOSPHERE.core}) 0%, rgba(${ATMOSPHERE.blueSoft}, ${ATMOSPHERE.mid}) 45%, rgba(${ATMOSPHERE.blueSoft}, 0) 75%)`,
+                }}
+            />
+
+            {/* Lavender atmosphere — upper right through the right side, behind the map visual */}
+            <div
+                className="absolute -top-[10%] -right-[14%] w-[380px] h-[560px] sm:w-[620px] sm:h-[820px] lg:w-[760px] lg:h-[920px] opacity-70 sm:opacity-100 blur-2xl"
+                style={{
+                    backgroundImage: `radial-gradient(ellipse 55% 60% at 55% 35%, rgba(${ATMOSPHERE.lavender}, ${ATMOSPHERE.core}) 0%, rgba(${ATMOSPHERE.lavenderSoft}, ${ATMOSPHERE.mid}) 45%, rgba(${ATMOSPHERE.lavenderSoft}, 0) 78%)`,
+                }}
+            />
+
+            {/* Large organic blue → lavender wave — bottom right, the dominant atmospheric shape */}
+            <div
+                className="absolute -bottom-[18%] -right-[12%] w-[460px] h-[400px] sm:w-[820px] sm:h-[680px] lg:w-[1080px] lg:h-[860px] rotate-6 rounded-[46%_54%_60%_40%/54%_44%_56%_46%] opacity-75 sm:opacity-100 blur-xl"
+                style={{
+                    backgroundImage: `radial-gradient(ellipse at 35% 30%, rgba(${ATMOSPHERE.blue}, ${ATMOSPHERE.core}) 0%, rgba(${ATMOSPHERE.blue}, ${ATMOSPHERE.mid}) 32%, rgba(${ATMOSPHERE.lavender}, ${ATMOSPHERE.mid}) 60%, rgba(${ATMOSPHERE.lavenderSoft}, ${ATMOSPHERE.soft}) 80%, rgba(${ATMOSPHERE.lavenderSoft}, 0) 100%)`,
+                }}
+            />
+
+            {/* Ambient glow directly behind the map illustration */}
+            <div
+                className="absolute top-[18%] right-[4%] w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] lg:w-[560px] lg:h-[560px] opacity-70 sm:opacity-100 blur-2xl"
+                style={{
+                    backgroundImage: `radial-gradient(circle, rgba(${ATMOSPHERE.lavenderPale}, ${ATMOSPHERE.mid}) 0%, rgba(${ATMOSPHERE.blueSoft}, ${ATMOSPHERE.soft}) 55%, rgba(${ATMOSPHERE.blueSoft}, 0) 78%)`,
+                }}
+            />
+
+            {/* Faint decorative curve */}
+            <svg
+                className="hidden sm:block absolute top-10 left-0 w-full h-40 opacity-40"
+                viewBox="0 0 1200 300"
+                preserveAspectRatio="none"
+                fill="none"
             >
-                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                DOSTXPRESS is now live! 🚀
-            </motion.div>
+                <path d="M-50 220 C 250 40, 650 260, 1250 60" stroke="#FFFFFF" strokeWidth="1.5" />
+            </svg>
+        </div>
 
-            {/* Main Headline */}
-            <h1 className="text-5xl md:text-7xl font-lexend font-bold text-text-main leading-[1.15] max-w-4xl tracking-tight">
-                Send your <br className="md:hidden" />
-                <span className="relative inline-block h-[1.2em] w-full md:w-[400px] overflow-hidden align-bottom text-primary">
-                    <AnimatePresence mode="popLayout">
-                        <motion.span
-                            key={index}
-                            initial={{ opacity: 0, y: 40 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -40 }}
-                            transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
-                            className="absolute left-0 right-0 w-full flex justify-center text-primary"
+        <div className="relative pt-28 sm:pt-32 pb-16 px-6 sm:px-10 max-w-7xl mx-auto z-10 overflow-hidden">
+            <div className="grid md:grid-cols-[1fr_1.3fr] gap-y-10 gap-x-12 lg:gap-x-16 items-center">
+
+                {/* Left: content */}
+                <div className="flex flex-col items-start text-left">
+
+                    {/* Category + live badge */}
+                    <motion.div
+                        initial={{ opacity: 0, y: -20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="bg-primary-light border border-primary/20 text-primary px-4 py-1.5 rounded-full font-medium text-sm flex items-center gap-2 mb-6 shadow-sm"
+                    >
+                        <span className="w-2 h-2 rounded-full bg-success animate-pulse"></span>
+                        Join Early Access & Get 70% Off
+                    </motion.div>
+
+                    {/* Main Headline */}
+                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-lexend font-bold text-text-main leading-[1.15] tracking-tight">
+                        Send parcels with <span className="text-primary">people already going there.</span>
+                    </h1>
+
+                    <p className="mt-6 text-text-muted text-lg md:text-xl max-w-xl font-outfit">
+                        DostXpress connects <span className="text-text-main font-medium">Senders</span> who need to move a parcel with <span className="text-text-main font-medium">Travelers</span> already heading that way, cheaper than courier, faster than post, and backed by verification at every step.
+                    </p>
+
+                    {/* Dual CTA */}
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-8 w-full sm:w-auto">
+                        <a
+                            href="#for-you"
+                            className="w-full sm:w-auto text-center bg-primary hover:bg-primary-dark text-white px-8 py-3.5 rounded-full font-semibold text-lg transition-all hover:shadow-lg hover:scale-[1.02] active:scale-95"
                         >
-                            {words[index]}
-                        </motion.span>
-                    </AnimatePresence>
-                </span>
-                <br />
-                seamlessly with DOSTXPRESS.
-            </h1>
-
-            <p className="mt-8 text-text-muted text-lg md:text-xl max-w-2xl font-outfit">
-                DOSTXPRESS makes sending packages easier and cheaper than ever before. Just sign up and tell us where you want your package to go.
-            </p>
-
-            {/* Discount Badge */}
-            <div className="mt-8 border border-gray-300 bg-white/50 backdrop-blur-sm rounded-full px-5 py-2 flex items-center gap-2 text-sm font-medium text-gray-700 shadow-sm">
-                <span className="text-blue-500">⚡</span> Get upto 60% off on your first order
-            </div>
-
-            {/* App Store Buttons */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 mt-10">
-                <button className="bg-black text-white hover:bg-gray-800 flex items-center gap-3 px-6 py-3 rounded-2xl transition-transform hover:scale-105">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" className="h-8" />
-                </button>
-                <button className="bg-black text-white hover:bg-gray-800 flex items-center gap-3 px-6 py-3 rounded-2xl transition-transform hover:scale-105">
-                    <svg className="w-8 h-8 fill-current" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" /></svg>
-                    <div className="text-left">
-                        <div className="text-xs">Download on the</div>
-                        <div className="text-lg font-semibold leading-tight">App Store</div>
+                            Send a Parcel
+                        </a>
+                        <a
+                            href="#for-you"
+                            className="w-full sm:w-auto text-center bg-secondary hover:bg-secondary-dark text-ink px-8 py-3.5 rounded-full font-semibold text-lg transition-all hover:shadow-lg hover:scale-[1.02] active:scale-95"
+                        >
+                            Become a Traveler
+                        </a>
                     </div>
-                </button>
-            </div>
 
-            {/* Floating 3D Elements Placeholder for now */}
-            <motion.div
-                animate={{ y: [0, -15, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute left-[-5%] top-[40%] hidden lg:block"
-            >
-                <div className="bg-[#cd9a5b] text-[#5c3a21] p-6 rounded-xl shadow-2xl font-bold text-2xl rotate-[-5deg]">
-                    FROM<br />YOU
+                    {/* App download buttons */}
+                    <div className="mt-8">
+                        <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3">
+                            <StoreBadge
+                                src={appStoreBadge}
+                                alt="Download on the App Store"
+                                href={APP_STORE_URL}
+                                heightClass="h-10 sm:h-11"
+                            />
+                            <StoreBadge
+                                src={playStoreBadge}
+                                alt="Get it on Google Play"
+                                href={GOOGLE_PLAY_URL}
+                                heightClass="h-[60px] sm:h-[65px]"
+                            />
+                        </div>
+                        <p className="mt-3 text-xs text-text-muted">
+                            Mobile apps launching soon on iOS and Android.
+                        </p>
+                    </div>
+
+                    {/* Trust strip */}
+                    <div className="flex flex-wrap md:flex-nowrap items-center gap-x-4 gap-y-3 mt-10 text-sm md:text-xs font-medium text-text-muted">
+                        {trustPoints.map((point) => (
+                            <div key={point.label} className="flex items-center gap-1.5 whitespace-nowrap">
+                                <span className="text-primary">{point.icon}</span>
+                                {point.label}
+                            </div>
+                        ))}
+                    </div>
                 </div>
-            </motion.div>
 
-            <motion.div
-                animate={{ y: [0, 15, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute right-[-5%] top-[50%] hidden lg:block"
-            >
-                <div className="bg-[#cd9a5b] text-[#5c3a21] p-6 rounded-xl shadow-2xl font-bold text-2xl rotate-[5deg]">
-                    TO<br />ANYWHERE
-                </div>
-            </motion.div>
-
-            {/* Background SVG wavy rope */}
-            <div className="absolute top-1/2 left-0 w-full h-[300px] -z-10 opacity-60 pointer-events-none">
-                <svg viewBox="0 0 1440 320" className="w-full h-full" preserveAspectRatio="none">
-                    <motion.path
-                        initial={{ pathLength: 0 }}
-                        animate={{ pathLength: 1 }}
-                        transition={{ duration: 2, ease: "easeInOut" }}
-                        fill="none"
-                        stroke="var(--color-cyan)"
-                        strokeWidth="3"
-                        d="M0,160 C320,300,420,0,720,160 C1020,320,1120,0,1440,160"
+                {/* Right: hero visual */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.15 }}
+                    className="w-full"
+                >
+                    <img
+                        src={HERO_IMAGE}
+                        alt="DostXpress parcel delivery route map"
+                        className="w-full h-auto max-w-full rounded-2xl shadow-md object-contain"
                     />
-                    {/* Animated dot moving along path */}
-                    <circle r="6" fill="var(--color-primary)">
-                        <animateMotion
-                            dur="6s"
-                            repeatCount="indefinite"
-                            path="M0,160 C320,300,420,0,720,160 C1020,320,1120,0,1440,160"
-                        />
-                    </circle>
-                </svg>
+                </motion.div>
             </div>
         </div>
+        </section>
     );
 };
 

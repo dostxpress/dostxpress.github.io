@@ -1,15 +1,25 @@
 @import "tailwindcss";
 
 @theme {
+  /* Primary: deep blue - brand, trust, primary actions */
   --color-primary: #133bb7;
   --color-primary-dark: #0f2e8f;
-  --color-cyan: #1f97b9;
-  --color-amber: #f4b621;
-  --color-blue: #00a3ff;
-  --color-pink: #ff3659;
-  --color-offwhite: #fffcf0;
+  --color-primary-light: #e4ebff;
+
+  /* Secondary: warm amber - travel/journey accent, used sparingly */
+  --color-secondary: #f4b621;
+  --color-secondary-dark: #b8790f;
+  --color-secondary-light: #fef3d9;
+
+  /* Neutrals */
+  --color-offwhite: #f8fafc;
+  --color-ink: #111111;
   --color-text-main: #1f2937;
   --color-text-muted: #4b5563;
+  --color-border: #e5e7eb;
+
+  /* Reserved for status only (verified/live indicators) - not decoration */
+  --color-success: #16a34a;
 
   --font-lexend: "Lexend", sans-serif;
   --font-outfit: "Outfit", sans-serif;
@@ -25,5 +35,54 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-lexend);
     letter-spacing: -0.025em;
+  }
+
+  section[id] {
+    scroll-margin-top: 6.5rem;
+  }
+}
+
+@layer utilities {
+  /* Site-wide background atmosphere — much softer siblings of the Hero's
+     blue/lavender gradients, for the light/white sections beyond the Hero.
+     Two tiers (soft/faint); each scales up its own alpha values at wider
+     breakpoints rather than relying on element opacity, so it never fades
+     the section's own content (cards, text, icons) — only the tint. */
+  .bg-atmosphere-soft {
+    background-image:
+      radial-gradient(ellipse 90% 70% at 0% 0%, rgba(220, 235, 255, 0.12) 0%, rgba(220, 235, 255, 0) 60%),
+      radial-gradient(ellipse 90% 70% at 100% 100%, rgba(233, 221, 255, 0.1) 0%, rgba(233, 221, 255, 0) 60%);
+  }
+
+  .bg-atmosphere-faint {
+    background-image:
+      radial-gradient(ellipse 90% 70% at 0% 0%, rgba(220, 235, 255, 0.06) 0%, rgba(220, 235, 255, 0) 60%),
+      radial-gradient(ellipse 90% 70% at 100% 100%, rgba(233, 221, 255, 0.05) 0%, rgba(233, 221, 255, 0) 60%);
+  }
+
+  @media (min-width: 640px) {
+    .bg-atmosphere-soft {
+      background-image:
+        radial-gradient(ellipse 90% 70% at 0% 0%, rgba(220, 235, 255, 0.17) 0%, rgba(220, 235, 255, 0) 60%),
+        radial-gradient(ellipse 90% 70% at 100% 100%, rgba(233, 221, 255, 0.14) 0%, rgba(233, 221, 255, 0) 60%);
+    }
+    .bg-atmosphere-faint {
+      background-image:
+        radial-gradient(ellipse 90% 70% at 0% 0%, rgba(220, 235, 255, 0.09) 0%, rgba(220, 235, 255, 0) 60%),
+        radial-gradient(ellipse 90% 70% at 100% 100%, rgba(233, 221, 255, 0.08) 0%, rgba(233, 221, 255, 0) 60%);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .bg-atmosphere-soft {
+      background-image:
+        radial-gradient(ellipse 90% 70% at 0% 0%, rgba(220, 235, 255, 0.22) 0%, rgba(220, 235, 255, 0) 60%),
+        radial-gradient(ellipse 90% 70% at 100% 100%, rgba(233, 221, 255, 0.19) 0%, rgba(233, 221, 255, 0) 60%);
+    }
+    .bg-atmosphere-faint {
+      background-image:
+        radial-gradient(ellipse 90% 70% at 0% 0%, rgba(220, 235, 255, 0.12) 0%, rgba(220, 235, 255, 0) 60%),
+        radial-gradient(ellipse 90% 70% at 100% 100%, rgba(233, 221, 255, 0.1) 0%, rgba(233, 221, 255, 0) 60%);
+    }
   }
 }

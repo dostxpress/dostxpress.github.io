@@ -1,31 +1,82 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+// Same cropped logo asset used in the header (Navbar.jsx); see that file
+// for context on why the raw dostlogo.png isn't used directly.
+import dostLogoHeader from '../assets/dostlogo-header.png';
+
+const productLinks = [
+    { label: 'For Senders & Travelers', href: '#for-you' },
+    { label: 'How It Works', href: '#how-it-works' },
+    { label: 'Trust & Safety', href: '#trust-safety' },
+    { label: 'FAQ', href: '#faq' },
+];
+
+// No dedicated pages exist yet for these, so they're shown as "coming soon"
+// rather than linking to nonexistent routes. About Us links to the existing
+// on-page About DostXpress section instead of a separate page.
+const comingSoonCompany = ['Careers', 'Blog'];
+const comingSoonLegal = ['Privacy Policy', 'Terms of Service'];
 
 const Footer = () => {
     return (
-        <footer className="w-full bg-[#111111] text-white pt-20 pb-10 px-6 sm:px-10 rounded-t-[3rem] mt-20">
-            <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
-
-                <h2 className="text-4xl md:text-5xl font-lexend font-bold mb-6">Your Personal Parcel Hub.</h2>
-                <p className="text-gray-400 max-w-2xl mb-10 text-lg">
-                    We've designed the perfect platform to connect your parcels with travelers going your way, making it easy to send packages quickly and reliably across any distance.
-                </p>
-
-                <button className="bg-primary hover:bg-[#0f2e8f] text-white px-8 py-4 rounded-full font-bold text-lg flex items-center gap-2 transition-transform hover:scale-105">
-                    Send Your Parcel <ArrowRight size={20} />
-                </button>
-
-                <div className="mt-20 w-full border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
-                    <div className="mb-4 md:mb-0">
-                        &copy; 2026 DOSTXPRESS. All rights reserved.
+        <footer className="w-full bg-ink text-white pt-16 sm:pt-20 pb-10 px-6 sm:px-10 rounded-t-[3rem] mt-16">
+            <div className="max-w-7xl mx-auto">
+                <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr] gap-12 pb-14 border-b border-gray-800">
+                    {/* Brand */}
+                    <div>
+                        <img src={dostLogoHeader} alt="DostXpress" className="h-9 sm:h-10 w-auto object-contain mb-4" />
+                        <p className="text-gray-400 max-w-sm leading-relaxed">
+                            Connecting senders with verified travelers already heading their way, making parcel delivery more affordable, convenient, and human.
+                        </p>
                     </div>
-                    <div className="flex gap-6">
-                        <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-                        <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-                        <a href="#" className="hover:text-white transition-colors">Contact</a>
+
+                    {/* Product links */}
+                    <div>
+                        <h4 className="font-lexend font-bold mb-4 text-sm tracking-wide text-gray-300">PRODUCT</h4>
+                        <ul className="space-y-3">
+                            {productLinks.map((link) => (
+                                <li key={link.href}>
+                                    <a href={link.href} className="text-gray-400 hover:text-white transition-colors">
+                                        {link.label}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* Company + Legal */}
+                    <div className="grid grid-cols-2 gap-8">
+                        <div>
+                            <h4 className="font-lexend font-bold mb-4 text-sm tracking-wide text-gray-300">COMPANY</h4>
+                            <ul className="space-y-3">
+                                <li>
+                                    <a href="#about" className="text-gray-400 hover:text-white transition-colors">
+                                        About Us
+                                    </a>
+                                </li>
+                                {comingSoonCompany.map((label) => (
+                                    <li key={label} className="text-gray-600 cursor-default" title="Coming soon">
+                                        {label}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 className="font-lexend font-bold mb-4 text-sm tracking-wide text-gray-300">LEGAL</h4>
+                            <ul className="space-y-3">
+                                {comingSoonLegal.map((label) => (
+                                    <li key={label} className="text-gray-600 cursor-default" title="Coming soon">
+                                        {label}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     </div>
                 </div>
 
+                <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-sm">
+                    <div>&copy; 2026 DostXpress. All rights reserved.</div>
+                    <div className="text-gray-600">Company & legal pages coming soon.</div>
+                </div>
             </div>
         </footer>
     );
