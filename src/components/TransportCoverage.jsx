@@ -24,7 +24,7 @@ const TransportCoverage = () => {
                     Wherever they're headed, your parcel can ride along
                 </h2>
                 <p className="text-text-muted text-lg max-w-2xl mx-auto">
-                    Travelers use every mode of transport — your parcel just needs one going the right way.
+                    Travelers use every mode of transport. Your parcel just needs one going the right way.
                 </p>
             </motion.div>
 
@@ -36,9 +36,10 @@ const TransportCoverage = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: '-80px' }}
                         transition={{ duration: 0.4, delay: idx * 0.06 }}
-                        className="flex flex-col items-center justify-center gap-3 bg-white border border-gray-200/70 rounded-2xl p-6 text-primary hover:border-primary/40 hover:shadow-md transition-all"
+                        whileHover={{ y: -4, transition: { duration: 0.3, ease: 'easeOut' } }}
+                        className="group flex flex-col items-center justify-center gap-3 bg-white border border-gray-200/70 rounded-2xl p-6 text-primary hover:border-primary/40 hover:shadow-md transition-[border-color,box-shadow] duration-300"
                     >
-                        {t.icon}
+                        <span className="transition-transform duration-300 group-hover:scale-110">{t.icon}</span>
                         <span className="font-semibold text-text-main text-sm">{t.label}</span>
                     </motion.div>
                 ))}

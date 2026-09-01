@@ -33,10 +33,10 @@ const ForSendersTravelers = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-100px' }}
                     transition={{ duration: 0.5 }}
-                    whileHover={{ scale: 1.02, transition: { duration: 0.3, ease: 'easeOut' } }}
-                    className="rounded-[2.5rem] p-8 sm:p-10 bg-primary text-white shadow-xl hover:shadow-2xl transition-shadow duration-300 flex flex-col"
+                    whileHover={{ scale: 1.012, y: -5, transition: { duration: 0.3, ease: 'easeOut' } }}
+                    className="group rounded-[2.5rem] p-8 sm:p-10 bg-primary text-white shadow-xl hover:shadow-2xl transition-shadow duration-300 flex flex-col"
                 >
-                    <div className="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center mb-6">
+                    <div className="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110">
                         <Package size={28} />
                     </div>
                     <h3 className="text-2xl sm:text-3xl font-lexend font-bold mb-3 tracking-tight">For Senders</h3>
@@ -63,10 +63,10 @@ const ForSendersTravelers = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-100px' }}
                     transition={{ duration: 0.5, delay: 0.1 }}
-                    whileHover={{ scale: 1.02, transition: { duration: 0.3, ease: 'easeOut' } }}
-                    className="rounded-[2.5rem] p-8 sm:p-10 bg-secondary text-ink shadow-xl hover:shadow-2xl transition-shadow duration-300 flex flex-col"
+                    whileHover={{ scale: 1.012, y: -5, transition: { duration: 0.3, ease: 'easeOut' } }}
+                    className="group rounded-[2.5rem] p-8 sm:p-10 bg-secondary text-ink shadow-xl hover:shadow-2xl transition-shadow duration-300 flex flex-col"
                 >
-                    <div className="w-14 h-14 rounded-2xl bg-ink/10 flex items-center justify-center mb-6">
+                    <div className="w-14 h-14 rounded-2xl bg-ink/10 flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110">
                         <Car size={28} />
                     </div>
                     <h3 className="text-2xl sm:text-3xl font-lexend font-bold mb-3 tracking-tight">For Travelers</h3>

@@ -45,6 +45,21 @@ const verificationSteps = [
     { icon: <BadgeCheck size={24} />, label: 'Verified badge issued' },
 ];
 
+const VerificationBadge = ({ step, idx }) => (
+    <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.4, delay: idx * 0.08 }}
+        className="flex flex-col items-center text-center gap-3.5"
+    >
+        <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center">
+            {step.icon}
+        </div>
+        <span className="text-sm text-white/80 font-medium leading-tight">{idx + 1}. {step.label}</span>
+    </motion.div>
+);
+
 const TrustSafety = () => {
     return (
         <section id="trust-safety" className="bg-atmosphere-soft py-20 sm:py-24 px-6 sm:px-10 max-w-7xl mx-auto">
@@ -84,14 +99,33 @@ const TrustSafety = () => {
             >
                 <h3 className="text-2xl sm:text-3xl font-lexend font-bold mb-2 text-center">Our 5-step traveler verification</h3>
                 <p className="text-white/70 text-center mb-10 max-w-xl mx-auto">Every traveler on DostXpress passes all five checks before they can accept a parcel.</p>
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-5">
+                {/* Desktop: badges and connector segments interleaved in one grid
+                    (badge, gap-segment, badge, gap-segment, ...) so each line
+                    segment only ever occupies the space between two circles,
+                    never behind them. */}
+                <div className="hidden sm:grid grid-cols-[1fr_0.6fr_1fr_0.6fr_1fr_0.6fr_1fr_0.6fr_1fr] items-start">
                     {verificationSteps.map((step, idx) => (
-                        <div key={step.label} className="flex flex-col items-center text-center gap-3.5">
-                            <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center">
-                                {step.icon}
-                            </div>
-                            <span className="text-sm text-white/80 font-medium leading-tight">{idx + 1}. {step.label}</span>
-                        </div>
+                        <React.Fragment key={step.label}>
+                            <VerificationBadge step={step} idx={idx} />
+                            {idx < verificationSteps.length - 1 && (
+                                <div className="h-14 flex items-center px-1.5" aria-hidden="true">
+                                    <motion.div
+                                        initial={{ scaleX: 0, opacity: 0 }}
+                                        whileInView={{ scaleX: 1, opacity: 1 }}
+                                        viewport={{ once: true, margin: '-60px' }}
+                                        transition={{ duration: 0.4, delay: 0.2 + idx * 0.08, ease: 'easeOut' }}
+                                        className="w-full h-px bg-white/25 origin-left"
+                                    />
+                                </div>
+                            )}
+                        </React.Fragment>
+                    ))}
+                </div>
+
+                {/* Mobile: existing 2-column layout, unchanged, no connector */}
+                <div className="sm:hidden grid grid-cols-2 gap-5">
+                    {verificationSteps.map((step, idx) => (
+                        <VerificationBadge key={step.label} step={step} idx={idx} />
                     ))}
                 </div>
             </motion.div>

@@ -5,6 +5,7 @@ import heroMapImage from '../assets/dostxpress-hero-map.jpeg';
 import appStoreBadge from '../assets/Appstore.png';
 import playStoreBadge from '../assets/Playstore.png';
 import StoreBadge from './StoreBadge';
+import { useEarlyAccess } from '../hooks/useEarlyAccess';
 
 // Single reference for the Hero visual — replace the file at this path (keeping
 // the same filename) to swap the image without touching the layout below.
@@ -36,6 +37,8 @@ const ATMOSPHERE = {
 };
 
 const Hero = () => {
+    const { openModal } = useEarlyAccess();
+
     return (
         <section id="top" className="relative overflow-hidden bg-gradient-to-b from-primary-light/35 via-primary-light/10 to-offwhite">
         {/* Decorative background atmosphere — purely visual, sits behind all Hero content */}
@@ -98,15 +101,17 @@ const Hero = () => {
                 {/* Left: content */}
                 <div className="flex flex-col items-start text-left">
 
-                    {/* Category + live badge */}
-                    <motion.div
+                    {/* Category + live badge — doubles as the Early Access CTA */}
+                    <motion.button
+                        type="button"
+                        onClick={openModal}
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="bg-primary-light border border-primary/20 text-primary px-4 py-1.5 rounded-full font-medium text-sm flex items-center gap-2 mb-6 shadow-sm"
+                        className="bg-primary-light border border-primary/20 text-primary px-4 py-1.5 rounded-full font-medium text-sm flex items-center gap-2 mb-6 shadow-sm cursor-pointer"
                     >
                         <span className="w-2 h-2 rounded-full bg-success animate-pulse"></span>
                         Join Early Access & Get 70% Off
-                    </motion.div>
+                    </motion.button>
 
                     {/* Main Headline */}
                     <h1 className="text-4xl sm:text-5xl lg:text-6xl font-lexend font-bold text-text-main leading-[1.15] tracking-tight">

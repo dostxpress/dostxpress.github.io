@@ -11,23 +11,26 @@ import About from './components/About';
 import FAQ from './components/FAQ';
 import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
+import { EarlyAccessProvider } from './components/EarlyAccessModal';
 
 function App() {
   return (
-    <div className="min-h-screen bg-offwhite font-outfit text-text-main overflow-x-hidden">
-      <Navbar />
-      <Hero />
-      <ConceptStrip />
-      <ForSendersTravelers />
-      <HowItWorks />
-      <TrustSafety />
-      <Features />
-      <TransportCoverage />
-      <About />
-      <FAQ />
-      <FinalCTA />
-      <Footer />
-    </div>
+    <EarlyAccessProvider>
+      <div className="min-h-screen bg-offwhite font-outfit text-text-main overflow-x-hidden">
+        <Navbar />
+        <Hero />
+        <ConceptStrip />
+        <ForSendersTravelers />
+        <HowItWorks />
+        <TrustSafety />
+        <Features />
+        <TransportCoverage />
+        <About />
+        <FAQ />
+        <FinalCTA />
+        <Footer />
+      </div>
+    </EarlyAccessProvider>
   );
 }
 

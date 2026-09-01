@@ -80,30 +80,49 @@ const HowItWorks = () => {
                     </div>
                 </div>
 
-                <AnimatePresence mode="wait">
-                    <motion.div
-                        key={active}
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -12 }}
-                        transition={{ duration: 0.3 }}
-                        className="grid grid-cols-1 sm:grid-cols-3 gap-6"
-                    >
-                        {flow.steps.map((step, idx) => (
-                            <div
-                                key={step.title}
-                                className="bg-white rounded-3xl border border-gray-200/70 shadow-sm p-7 flex flex-col"
-                            >
-                                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-5 ${isSender ? 'bg-primary-light text-primary' : 'bg-secondary-light text-secondary-dark'}`}>
-                                    {step.icon}
+                <motion.div
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-80px' }}
+                    transition={{ duration: 0.5, ease: 'easeOut' }}
+                    className="relative"
+                >
+                    {/* Subtle journey connector — purely decorative, an abstraction
+                        of "step 1 → step 2 → step 3" rather than a literal line tied
+                        to each card's icon position. */}
+                    <div className="hidden sm:flex items-center mb-3 px-[8%]" aria-hidden="true">
+                        <span className={`w-2 h-2 rounded-full shrink-0 transition-colors duration-300 ${isSender ? 'bg-primary/40' : 'bg-secondary-dark/40'}`} />
+                        <span className="flex-1 h-px bg-gray-300 mx-2" />
+                        <span className={`w-2 h-2 rounded-full shrink-0 transition-colors duration-300 ${isSender ? 'bg-primary/40' : 'bg-secondary-dark/40'}`} />
+                        <span className="flex-1 h-px bg-gray-300 mx-2" />
+                        <span className={`w-2 h-2 rounded-full shrink-0 transition-colors duration-300 ${isSender ? 'bg-primary/40' : 'bg-secondary-dark/40'}`} />
+                    </div>
+
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={active}
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -12 }}
+                            transition={{ duration: 0.3 }}
+                            className="grid grid-cols-1 sm:grid-cols-3 gap-6"
+                        >
+                            {flow.steps.map((step, idx) => (
+                                <div
+                                    key={step.title}
+                                    className="bg-white rounded-3xl border border-gray-200/70 shadow-sm p-7 flex flex-col"
+                                >
+                                    <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-5 ${isSender ? 'bg-primary-light text-primary' : 'bg-secondary-light text-secondary-dark'}`}>
+                                        {step.icon}
+                                    </div>
+                                    <div className="text-xs font-bold tracking-wide mb-2 text-text-muted">STEP {idx + 1}</div>
+                                    <h3 className="text-xl font-lexend font-bold mb-2 text-text-main">{step.title}</h3>
+                                    <p className="text-text-muted leading-relaxed text-sm">{step.description}</p>
                                 </div>
-                                <div className="text-xs font-bold tracking-wide mb-2 text-text-muted">STEP {idx + 1}</div>
-                                <h3 className="text-xl font-lexend font-bold mb-2 text-text-main">{step.title}</h3>
-                                <p className="text-text-muted leading-relaxed text-sm">{step.description}</p>
-                            </div>
-                        ))}
-                    </motion.div>
-                </AnimatePresence>
+                            ))}
+                        </motion.div>
+                    </AnimatePresence>
+                </motion.div>
 
                 <div className="flex justify-center mt-12">
                     <a

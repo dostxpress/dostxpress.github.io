@@ -5,14 +5,14 @@ import { PiggyBank, Route, Leaf, Handshake } from 'lucide-react';
 const featureData = [
     {
         title: "Affordable by design",
-        description: "No warehouses, no delivery fleet — just people already making the trip. That keeps prices well below traditional courier rates.",
+        description: "No warehouses, no delivery fleet. Just people already making the trip. That keeps prices well below traditional courier rates.",
         icon: <PiggyBank size={40} />,
         bgColor: "bg-primary",
         textColor: "text-white"
     },
     {
         title: "As fast as people travel",
-        description: "Parcels move on real journeys, not through sorting hubs — often reaching the destination faster than standard shipping.",
+        description: "Parcels move on real journeys, not through sorting hubs, often reaching the destination faster than standard shipping.",
         icon: <Route size={40} />,
         bgColor: "bg-secondary",
         textColor: "text-text-main"
@@ -38,7 +38,7 @@ const Features = () => {
         <section id="features" className="bg-atmosphere-faint py-20 sm:py-24 px-6 sm:px-10 max-w-7xl mx-auto">
             <div className="text-center mb-14">
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-lexend font-bold text-text-main mb-4 tracking-tight">Why DostXpress</h2>
-                <p className="text-text-muted text-lg max-w-2xl mx-auto">A different way to move parcels — built around people, not fleets.</p>
+                <p className="text-text-muted text-lg max-w-2xl mx-auto">A different way to move parcels, built around people, not fleets.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
                 {featureData.map((feature, idx) => (
