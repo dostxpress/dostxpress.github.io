@@ -1,62 +1,84 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
 
 const faqs = [
-    {
-        question: "What is DOSTXPRESS?",
-        answer: "DOSTXPRESS is a peer-to-peer delivery app that connects individuals who need to send parcels with travelers who have spare capacity on their trips. It offers a seamless, affordable, and efficient way to send and receive packages."
-    },
-    {
-        question: "How does it work?",
-        answer: "Senders post their delivery requests with parcel details and destination. Travelers browse and accept requests that match their routes. Payments are handled securely through the app, and both parties can track the parcel in real-time."
-    },
-    {
-        question: "Are my parcels safe?",
-        answer: "Yes, safety and security are top priorities. DOSTXPRESS includes features like KYC verification for all users, secure in-app payment processing, and a robust 5-step verification system to build trust within the community. Live tracking also provides peace of mind."
-    },
-    {
-        question: "What can I send?",
-        answer: "DOSTXPRESS is designed to be flexible and can accommodate various items, from small documents to larger packages. However, there are restrictions on prohibited items (e.g., illegal goods, hazardous materials)."
-    }
+  {
+    q: 'Is the app live yet?',
+    a: 'Not yet. DostXpress is getting ready for its beta on Android and iOS. Join the waitlist with your WhatsApp number or email and we’ll invite you as soon as it opens.',
+  },
+  {
+    q: 'What is DostXpress?',
+    a: 'DostXpress is a peer-to-peer intercity delivery app. It connects people who need to send small items with verified travelers who are already going to that city.',
+  },
+  {
+    q: 'How does it work?',
+    a: 'Post your item with the pickup city, destination and timing. A verified traveler on the same route accepts it, you chat in the app, and you can track the parcel live. It is handed over only when the receiver shares the delivery OTP.',
+  },
+  {
+    q: 'Are my things safe?',
+    a: 'Every user goes through KYC verification. Handovers are confirmed with an OTP, parcels are tracked live, and senders and travelers rate each other after every delivery.',
+  },
+  {
+    q: 'How much does it cost?',
+    a: 'You pay a small delivery fee based on distance and the type of item. You see the exact fee before you confirm.',
+  },
+  {
+    q: 'What can I send — and what can’t I?',
+    a: 'Small personal items like keys, chargers, ID cards, documents, books and small gifts. Illegal goods, hazardous materials and other prohibited items are never allowed, and travelers can always decline a parcel.',
+  },
+  {
+    q: 'How do I earn as a traveler?',
+    a: 'Verify your identity once, add your trip, and accept parcels on your route. You earn for each completed delivery, plus cashback and referral rewards.',
+  },
 ];
 
 const FAQ = () => {
-    const [openIdx, setOpenIdx] = useState(null);
+  const [open, setOpen] = useState(0);
 
-    return (
-        <section className="py-24 max-w-4xl mx-auto px-6 sm:px-10">
-            <div className="text-center mb-16">
-                <h2 className="text-4xl md:text-5xl font-lexend font-bold text-text-main tracking-tight">Frequently Asked Questions</h2>
-            </div>
+  return (
+    <section id="faq" className="band bg-paper-2" aria-labelledby="faq-title">
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[.8fr_1.2fr]">
+        <div>
+          <p className="hand text-[20px] text-brand">good questions —</p>
+          <h2 id="faq-title" className="mt-1 text-[clamp(32px,4.6vw,52px)]">Things people ask us.</h2>
+          <p className="mt-4 max-w-[24em] text-ink-soft">
+            Still wondering about something? Write to us. A real person replies.
+          </p>
+        </div>
 
-            <div className="space-y-4">
-                {faqs.map((faq, idx) => (
-                    <div key={idx} className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-                        <button
-                            className="w-full text-left px-6 py-5 flex justify-between items-center bg-white hover:bg-gray-50 transition-colors"
-                            onClick={() => setOpenIdx(openIdx === idx ? null : idx)}
-                        >
-                            <span className="font-lexend font-bold tracking-tight text-lg text-text-main">{faq.question}</span>
-                            <ChevronDown className={`transform transition-transform ${openIdx === idx ? "rotate-180" : ""}`} />
-                        </button>
-                        <AnimatePresence>
-                            {openIdx === idx && (
-                                <motion.div
-                                    initial={{ height: 0, opacity: 0 }}
-                                    animate={{ height: "auto", opacity: 1 }}
-                                    exit={{ height: 0, opacity: 0 }}
-                                    className="px-6 pb-5 text-text-muted leading-relaxed"
-                                >
-                                    {faq.answer}
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </div>
-                ))}
-            </div>
-        </section>
-    );
+        <ul className="divide-y-2 divide-dashed divide-ink/15 border-y-2 border-dashed border-ink/15">
+          {faqs.map(({ q, a }, i) => {
+            const isOpen = open === i;
+            return (
+              <li key={q}>
+                <h3>
+                  <button
+                    id={`faq-q-${i}`} aria-expanded={isOpen} aria-controls={`faq-a-${i}`}
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                    className="flex w-full items-center justify-between gap-6 py-5 text-left font-display text-[21px] text-ink hover:text-brand sm:text-[23px]"
+                  >
+                    {q}
+                    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-ink text-[20px] leading-none transition-transform ${isOpen ? 'rotate-45 bg-auto text-white border-auto' : 'bg-white'}`}>+</span>
+                  </button>
+                </h3>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`}
+                      initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
+                      className="overflow-hidden"
+                    >
+                      <p className="max-w-[40em] pb-6 text-[17px] text-ink-soft">{a}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
 };
 
 export default FAQ;

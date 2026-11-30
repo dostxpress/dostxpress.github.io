@@ -1,95 +1,70 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { UserPlus, UserCheck, PackageCheck, Train, Bus, Bike, Plane, Car } from 'lucide-react';
+import { Pin, Bus, Lock } from './Doodles';
 
-const steps = [
-    {
-        title: "Sign Up",
-        description: "Create your account with just your mobile number. Quick, secure, and ready to go in seconds.",
-        icon: <UserPlus className="text-primary" size={32} />
-    },
-    {
-        title: "Choose a Traveler",
-        description: "Browse verified travelers heading to your destination and select the perfect match for your parcel.",
-        icon: <UserCheck className="text-pink-500" size={32} />
-    },
-    {
-        title: "Send Your Parcel",
-        description: "Hand over your package and track its journey in real-time until it safely reaches its destination.",
-        icon: <PackageCheck className="text-amber-500" size={32} />
-    }
+const stops = [
+  {
+    stop: 'Stop 1', title: 'Post your item', Icon: Pin,
+    text: 'Tell us what it is, where it’s going and by when. You see the fee before you confirm.',
+    scribble: 'takes a minute',
+  },
+  {
+    stop: 'Stop 2', title: 'Match with a traveler', Icon: Bus,
+    text: 'A KYC-verified traveler already heading that way picks it up. Chat with them in the app.',
+    scribble: 'same route, same day',
+  },
+  {
+    stop: 'Destination', title: 'Hand over with an OTP', Icon: Lock,
+    text: 'Track it live. The parcel is released only when the receiver shares the delivery OTP.',
+    scribble: 'then rate your dost',
+  },
 ];
 
-const transports = [
-    { icon: <Train size={40} />, label: "Train" },
-    { icon: <Bus size={40} />, label: "Bus" },
-    { icon: <Bike size={40} />, label: "Bike" },
-    { icon: <Plane size={40} />, label: "Plane" },
-    { icon: <Car size={40} />, label: "Car" }
-];
+const HowItWorks = () => (
+  <section id="how" className="band relative overflow-hidden" aria-labelledby="how-title">
+    <div className="wrap">
+      <div className="max-w-[40em]">
+        <p className="hand text-[20px] text-brand">how it works</p>
+        <h2 id="how-title" className="mt-1 text-[clamp(32px,4.6vw,52px)]">Three stops from “oh no” to “got it”.</h2>
+      </div>
 
-const HowItWorks = () => {
-    return (
-        <section className="py-24 bg-white/50">
-            <div className="max-w-7xl mx-auto px-6 sm:px-10">
-                <div className="text-center mb-16">
-                    <h2 className="text-4xl md:text-5xl font-lexend font-bold text-text-main mb-4 tracking-tight">How DOSTXPRESS Works</h2>
-                    <p className="text-text-muted text-lg max-w-2xl mx-auto">Seamless flow from sending to delivering.</p>
-                </div>
+      <div className="relative mt-14">
+        {/* dashed route behind the tickets (desktop) */}
+        <svg className="pointer-events-none absolute left-0 top-1/2 hidden h-24 w-full -translate-y-1/2 lg:block" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+          <motion.path
+            d="M0 50 C 200 0, 300 100, 600 50 S 1000 0, 1200 50"
+            fill="none" stroke="#0D3B8E" strokeWidth="3" strokeDasharray="2 12" strokeLinecap="round"
+            initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }}
+            transition={{ duration: 1.6, ease: 'easeInOut' }}
+          />
+        </svg>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
-                    {/* Steps */}
-                    <div className="space-y-10">
-                        {steps.map((step, idx) => (
-                            <motion.div
-                                key={idx}
-                                initial={{ opacity: 0, x: -30 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: idx * 0.15 }}
-                                className="flex gap-6"
-                            >
-                                <div className="flex-shrink-0 w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center border border-gray-100">
-                                    {step.icon}
-                                </div>
-                                <div>
-                                    <h3 className="text-2xl font-lexend font-bold mb-2 text-text-main">{step.title}</h3>
-                                    <p className="text-text-muted leading-relaxed">{step.description}</p>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
-
-                    {/* Transportation Network */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        className="bg-primary rounded-[3rem] p-10 text-white shadow-2xl relative overflow-hidden"
-                    >
-                        {/* Background design */}
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
-
-                        <h3 className="text-3xl font-lexend font-bold mb-8 relative z-10">Our Transportation Network</h3>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 relative z-10">
-                            {transports.map((t, idx) => (
-                                <div key={idx} className="flex flex-col items-center justify-center bg-black/10 rounded-2xl p-6 hover:bg-black/20 transition-colors backdrop-blur-sm">
-                                    {t.icon}
-                                    <span className="mt-4 font-bold tracking-wide">{t.label}</span>
-                                </div>
-                            ))}
-                        </div>
-
-                        <button className="mt-10 w-full bg-white text-primary rounded-full py-4 font-bold hover:shadow-lg hover:scale-[1.02] transition-transform text-lg">
-                            Start Earning Today
-                        </button>
-                    </motion.div>
-                </div>
-            </div>
-        </section>
-    );
-};
+        <ol className="relative grid gap-6 lg:grid-cols-3 lg:gap-8">
+          {stops.map(({ stop, title, Icon, text, scribble }, i) => (
+            <motion.li
+              key={title}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ delay: i * 0.15 }}
+              className="ticket flex bg-white shadow-[0_14px_30px_-18px_rgba(27,33,64,.55)]"
+            >
+              {/* stub */}
+              <div className={`flex w-[78px] shrink-0 flex-col items-center justify-between border-r-2 border-dashed border-ink/20 py-6 ${i === 2 ? 'bg-auto text-white' : 'bg-brand text-white'}`}>
+                <span className="h-9 w-9"><Icon /></span>
+                <span className="font-bold uppercase [writing-mode:vertical-rl] rotate-180 text-[13px] tracking-[.12em]">{stop}</span>
+              </div>
+              <div className="flex-1 p-6 pl-7 pr-8">
+                <h3 className="font-display text-[25px] text-ink">{title}</h3>
+                <p className="mt-2 text-[16px] text-ink-soft">{text}</p>
+                <p className="hand mt-3 text-[18px] text-brand">↳ {scribble}</p>
+              </div>
+            </motion.li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+);
 
 export default HowItWorks;

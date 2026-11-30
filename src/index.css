@@ -1,29 +1,106 @@
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #133bb7;
-  --color-primary-dark: #0f2e8f;
-  --color-cyan: #1f97b9;
-  --color-amber: #f4b621;
-  --color-blue: #00a3ff;
-  --color-pink: #ff3659;
-  --color-offwhite: #fffcf0;
-  --color-text-main: #1f2937;
-  --color-text-muted: #4b5563;
+/*
+  VOICE: warm, everyday, a little funny — a friend who happens to be going home.
+  IDEA: an Indian intercity travel journal — kraft parcels, bus tickets, handwritten labels, rubber stamps.
+  PICTURE: a tied kraft parcel with a handwritten label riding a dotted route between two cities.
+  COLOUR + TYPE: paper white, ink, logo blue #0D3B8E, logo orange #F77114, kraft brown. Young Serif / Hanken Grotesk / Kalam.
+  LAYOUT: full-width bands, content to 1200px; hero text + parcel; tickets, tags and stamps carry each section.
+*/
 
-  --font-lexend: "Lexend", sans-serif;
-  --font-outfit: "Outfit", sans-serif;
+@theme {
+  --color-paper: #FBF8F1;
+  --color-paper-2: #F2EBDD;
+  --color-ink: #1B2140;
+  --color-ink-soft: #4C526B;
+  --color-brand: #0D3B8E;
+  --color-brand-dark: #082A68;
+  --color-kraft: #C9955C;
+  --color-kraft-light: #DDB27F;
+  --color-kraft-dark: #7A4E24;
+  --color-auto: #F77114;
+  --color-auto-soft: #FFB27A;
+  --color-auto-tint: #FFD9BD;
+  --color-twine: #EFE2C4;
+
+  --font-display: "Young Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Kalam", "Segoe Print", cursive;
 }
 
 @layer base {
-  :root {
-    background-color: var(--color-offwhite);
-    color: var(--color-text-main);
-    font-family: var(--font-outfit);
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+  ::selection { background: var(--color-auto-tint); color: var(--color-ink); }
+  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; border-radius: 8px; }
+  select, input, button { font: inherit; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: max(5vw, 18px); }
+  .band { padding-block: clamp(64px, 9vw, 120px); }
+
+  .grain {
+    background-image:
+      radial-gradient(rgba(27,33,64,.045) 1px, transparent 1.2px),
+      radial-gradient(rgba(122,78,36,.04) 1px, transparent 1.2px);
+    background-size: 22px 22px, 31px 31px;
+    background-position: 0 0, 11px 7px;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-lexend);
-    letter-spacing: -0.025em;
+  /* ticket with half-circle notches on both sides */
+  .ticket {
+    --notch: 13px;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+            mask:
+      radial-gradient(circle var(--notch) at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
   }
+
+  .kraft {
+    background:
+      repeating-linear-gradient(100deg, rgba(255,255,255,.05) 0 2px, transparent 2px 7px),
+      linear-gradient(150deg, var(--color-kraft-light), var(--color-kraft) 55%, #B98149);
+  }
+
+  .hand { font-family: var(--font-hand); }
+
+  .scribble {
+    background: linear-gradient(transparent 62%, var(--color-auto-tint) 62% 88%, transparent 88%);
+    padding-inline: .15em;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 48px; padding: 0 1.4rem; border-radius: 14px;
+    font-weight: 700; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-ink { background: var(--color-ink); color: #fff; box-shadow: 0 4px 0 #000; }
+  .btn-ink:hover { background: #0f1430; }
+  .btn-auto { background: var(--color-auto); color: #fff; box-shadow: 0 4px 0 #B24D08; }
+  .btn-auto:hover { background: #FF7E24; }
+
+  /* route that "travels" */
+  .route-dash { stroke-dasharray: 2 12; stroke-linecap: round; animation: travel 1.6s linear infinite; }
+  @keyframes travel { to { stroke-dashoffset: -28; } }
+
+  /* hero art scales with its own width */
+  .hero-art { container-type: inline-size; position: relative; width: 100%; max-width: 560px; aspect-ratio: 1 / 0.92; margin-inline: auto; }
 }

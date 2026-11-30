@@ -1,37 +1,40 @@
-import React from 'react';
-import { ChevronDown } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+
+export const Logo = () => (
+  <a href="#top" className="flex items-center" aria-label="DostXpress home">
+    <img src={`${import.meta.env.BASE_URL}logo-horizontal.png`} alt="DostXpress" width="297" height="48" className="h-8 w-auto sm:h-10" />
+  </a>
+);
+
+const links = [
+  ['How it works', '#how'],
+  ['Safety', '#trust'],
+  ['Travel & earn', '#carry'],
+  ['FAQ', '#faq'],
+];
 
 const Navbar = () => {
-    return (
-        <nav className="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-6xl bg-white/70 backdrop-blur-md border border-gray-200/50 rounded-full px-8 py-3 flex items-center justify-between z-50 shadow-sm">
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 12);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
 
-            {/* Logo */}
-            <div className="flex items-center gap-2 cursor-pointer">
-                <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">
-                    D
-                </div>
-                <span className="text-xl font-lexend font-bold text-primary tracking-tight">DOSTXPRESS</span>
-            </div>
-
-            {/* Links */}
-            <div className="hidden md:flex items-center gap-8 text-text-main font-medium">
-                <div className="flex items-center gap-1 cursor-pointer hover:text-primary transition-colors">
-                    How It Works <ChevronDown size={16} />
-                </div>
-                <div className="cursor-pointer hover:text-primary transition-colors">Blogs</div>
-                <div className="cursor-pointer hover:text-primary transition-colors">About</div>
-                <div className="flex items-center gap-1 cursor-pointer hover:text-primary transition-colors">
-                    Others <ChevronDown size={16} />
-                </div>
-            </div>
-
-            {/* Button */}
-            <button className="bg-[#133bb7] hover:bg-[#0f2e8f] text-white px-6 py-2.5 rounded-full font-medium transition-all hover:shadow-lg hover:scale-105 active:scale-95">
-                Contact Us
-            </button>
-
-        </nav>
-    );
+  return (
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled ? 'bg-paper/90 backdrop-blur-md border-b border-ink/10' : 'bg-transparent'}`}>
+      <nav className="wrap flex h-[72px] items-center justify-between gap-4" aria-label="Main">
+        <Logo />
+        <ul className="hidden items-center gap-8 font-semibold text-ink-soft md:flex">
+          {links.map(([label, href]) => (
+            <li key={href}><a href={href} className="hover:text-brand transition-colors">{label}</a></li>
+          ))}
+        </ul>
+        <a href="#waitlist" className="btn btn-ink !min-h-[44px] whitespace-nowrap !px-4 text-[15px] sm:!px-5">Join the beta</a>
+      </nav>
+    </header>
+  );
 };
 
 export default Navbar;
