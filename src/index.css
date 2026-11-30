@@ -4,13 +4,13 @@
   VOICE: warm, everyday, a little funny — a friend who happens to be going home.
   IDEA: an Indian intercity travel journal — kraft parcels, bus tickets, handwritten labels, rubber stamps.
   PICTURE: a tied kraft parcel with a handwritten label riding a dotted route between two cities.
-  COLOUR + TYPE: warm white with sky-blue bands, ink, logo blue #0D3B8E, logo orange #F77114, kraft brown. Young Serif / Hanken Grotesk / Kalam.
+  COLOUR + TYPE: paper white, ink, logo blue #0D3B8E, logo orange #F77114, kraft brown. Young Serif / Hanken Grotesk / Kalam.
   LAYOUT: full-width bands, content to 1200px; hero text + parcel; tickets, tags and stamps carry each section.
 */
 
 @theme {
-  --color-paper: #FFFDF9;
-  --color-paper-2: #EEF3FB;
+  --color-paper: #FBF8F1;
+  --color-paper-2: #F2EBDD;
   --color-ink: #1B2140;
   --color-ink-soft: #4C526B;
   --color-brand: #0D3B8E;
