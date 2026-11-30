@@ -6,7 +6,7 @@ export const WAITLIST_ENDPOINT = '';
 // For launch day: real store listing URLs (used by StoreButtons.jsx).
 export const PLAY_STORE_URL = '#waitlist';
 export const APP_STORE_URL = '#waitlist';
-export const CONTACT_EMAIL = 'support@hangoutech.com';
+export const CONTACT_EMAIL = 'info@hangoutech.com';
 export const INSTAGRAM_URL = 'https://www.instagram.com/dostxpress/';
 export const INSTAGRAM_HANDLE = '@dostxpress';
 
