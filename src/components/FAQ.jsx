@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const faqs = [
   {
     q: 'Is the app live yet?',
-    a: 'Not yet. DostXpress is getting ready for its beta on Android and iOS. Join the waitlist with your WhatsApp number or email and we’ll invite you as soon as it opens.',
+    a: 'Not yet. DostXpress is getting ready for its beta on Android and iOS. Join the waitlist with your WhatsApp number or email and we’ll invite you as soon as it opens. Follow @dostxpress on Instagram for launch updates.',
   },
   {
     q: 'What is DostXpress?',

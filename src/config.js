@@ -7,6 +7,8 @@ export const WAITLIST_ENDPOINT = '';
 export const PLAY_STORE_URL = '#waitlist';
 export const APP_STORE_URL = '#waitlist';
 export const CONTACT_EMAIL = 'support@hangoutech.com';
+export const INSTAGRAM_URL = 'https://www.instagram.com/dostxpress/';
+export const INSTAGRAM_HANDLE = '@dostxpress';
 
 export const CITIES = [
   'Chennai', 'Bengaluru', 'Hyderabad', 'Delhi', 'Pune', 'Coimbatore', 'Madurai', 'Vellore',
