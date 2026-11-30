@@ -11,6 +11,10 @@ const ROLES = [
 
 const KEY = 'dx-waitlist-joined';
 
+const chevron = (dark) => `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='${dark ? '#ffffff' : '#1B2140'}' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>`,
+)}")`;
+
 const isContact = (v) => {
   const s = v.trim();
   if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return true;
@@ -110,7 +114,7 @@ const WaitlistForm = ({ compact = false, dark = false, ambassador = false, route
           </label>
           <label className="block">
             <span className={`mb-1 block text-[13px] font-bold uppercase tracking-[.06em] ${soft}`}>Your city</span>
-            <select className={`${field} cursor-pointer`} value={city} onChange={(e) => setCity(e.target.value)}>
+            <select className={`${field} cursor-pointer appearance-none bg-[length:18px] bg-[right_14px_center] bg-no-repeat !pr-11`} style={{ backgroundImage: chevron(dark) }} value={city} onChange={(e) => setCity(e.target.value)}>
               {CITIES.map((c) => <option key={c} className="text-ink">{c}</option>)}
               <option className="text-ink">Somewhere else</option>
             </select>
